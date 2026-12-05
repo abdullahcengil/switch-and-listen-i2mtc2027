@@ -1,0 +1,8 @@
+variant,r2_log,corr,median_abs_err,pred_950,notch_min_hz
+"Z: R+jwL from 250-650 Hz, extrapolated",-2.7340,0.0378,0.1422,0.9030,1225
+Z: (R+jwL)||C fitted to reliable harmonics,-2.1270,0.9372,0.0749,0.5354,1025
+"Z: median of step ratios, reliable harmonics",-0.3974,0.8839,0.0940,0.6043,1025
+"Z: least squares, reliable harmonics",-0.0005,0.8946,0.0805,0.6066,975
+"Z: least squares, reliable non-triplen (final)",0.1819,0.9323,0.0598,0.6066,975
+"Z: least squares, ON steps only (no emission), reliable non-triplen",0.2395,0.9400,0.0543,0.6097,975
+"final Z, Y: raw OLS at each frequency (no model)",-0.4677,0.9790,0.0936,0.6484,975

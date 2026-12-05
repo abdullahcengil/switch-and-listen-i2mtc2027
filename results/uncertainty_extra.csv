@@ -1,0 +1,7 @@
+quantity,value
+lsb_V,0.015305
+lsb_A,0.15713
+n_steady_windows,1.2569e+05
+phase_bound_deg,3.21
+u_phase_deg,1.8533
+n_resamples,2000

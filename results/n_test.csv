@@ -1,0 +1,8 @@
+row,n_whole_steps,N_hat,at_boundary,ci_lo,ci_hi,boot_at_boundary,verdict,Z_paper_ohm,Z_paper_deg,Z_on0_ohm,Z_iso_ohm,Z_iso_deg,deg_lo,deg_hi
+primary,48,4.08,False,3.27,5.14,0,consistent_not_decisive,,,,,,,
+S1_all128,128,4.23,False,3.39,5.38,0,consistent_not_decisive,,,,,,,
+S2_21sep,15,4.08,False,3.3,5.19,0,consistent_not_decisive,,,,,,,
+S3_olsY,48,4.18,False,3.35,5.27,0,consistent_not_decisive,,,,,,,
+Z950_a,,,,0.9684,1.729,,,1.329,26.34,1.285,1.301,27.08,16.05,38.9
+Z950_b,,,,0.7139,1.065,,,0.917,21.48,0.8516,0.8668,26.01,17.57,34.32
+Z950_c,,,,0.8318,1.244,,,0.9828,28.36,0.929,1.016,28.66,10.18,42.26

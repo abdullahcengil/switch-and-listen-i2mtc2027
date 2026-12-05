@@ -1,0 +1,8 @@
+variant,r2_log,corr,med_abs_err,notch_hz,r975
+"main chain (least squares, non-triplen / model)",0.18193,0.93232,0.059755,975,0.62063
+raw OLS at every frequency,-0.46771,0.97896,0.093629,975,0.6672
+"instrumental, lag 1 window(s), at every frequency",-1.7201,0.84759,0.13671,975,0.63111
+"instrumental, lag 2 window(s), at every frequency",-3.1741,0.76799,0.13014,975,0.55433
+constant 7.3 Ohm instead of the admittance model,0.31974,0.9447,0.034879,975,0.59937
+spline instead of linear interpolation of Z,-0.97048,0.89873,0.075813,1075,0.61875
+moment-corrected step least squares / model,-0.17597,0.87429,0.030204,1025,0.57907

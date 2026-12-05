@@ -1,0 +1,36 @@
+% Pre-registered verification tests and outcomes. Every number is a macro from src/paper_numbers.py;
+% outcomes follow the pre-registered rules in preregistrations/INDEX.md
+\begin{table}[t]
+\caption{Summary of pre-registered verification tests (phase a)}
+\label{tab:tests}
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\setlength{\extrarowheight}{1.4pt}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\columnwidth}{@{}lXr@{}}
+\toprule
+\rowcolor{tblhead}\textbf{Test} & \textbf{Result} & \textbf{Outcome}\\
+\midrule
+\rowcolor{tblband}\multicolumn{3}{@{}l@{}}{\emph{Method (Sections~\ref{sec:zstep}, \ref{sec:switching}, \ref{sec:budget})}}\\
+Isolated closures, $N$ & \NtestN{} (95\,\%: \NtestLo--\NtestHi) & consistent\\
+Pre-control share & $\PasF$ & control\\
+Power-ramp $Z$ & \SI{\PowerZ}{\ohm}$\angle$\SI{\PowerAng}{\degree} & partial\\
+ON/OFF $|Z|$ diff. & \SI{\SrcOnOffMedPct}{\percent} (\SI{\SrcOnOffNineFiftyPct}{\percent} at 950\,Hz) & larger off 950\,Hz\\
+\rowcolor{tblband}\multicolumn{3}{@{}l@{}}{\emph{Prediction (Section~\ref{sec:prediction})}}\\
+Notch / band $E_n$ & \EnNotch{} / \EnBand & agree (model-led)\\
+GP main model, $R^2$ & $\GPRsq$ (direct \PredRsq) & direct used\\
+\rowcolor{tblband}\multicolumn{3}{@{}l@{}}{\emph{Injection reference (Section~\ref{sec:prediction})}}\\
+$|Z|$ at 950\,Hz, $E_n$ & \KitEn & inconsistent\\
+Peak / 0\textdegree{} cross.\ [Hz] & \KitPeakHz{} / \KitCrossHz{} (ours \ZzeroCrossHz) & peak ok; shifted\\
+Inj.\ $Z$ + our $Y$ & $R^2=\KitSOneRsq$, corr.\ \KitSOneCorr & holds\\
+Inj.\ ratio vs.\ pred. & corr.\ \KitSThreeCorr{} ($\ge$\KitSThreeThr) & just below \KitSThreeThr\\
+2--5\,kHz $|Z|$ ratio & \KitPThreeRatio{} (\KitPThreeN{} harm.) & inconsistent\\
+\rowcolor{tblband}\multicolumn{3}{@{}l@{}}{\emph{Application (Section~\ref{sec:ml})}}\\
+Off vs.\ feeding & \MLAccPrimary{} (band \MLAccThr, THD \MLAccTHD) & confirmed\\
+GB, with / no band & \MLAccGBFull{} / \MLAccGBNoBand & signal in band\\
+LR no band, AUC & \MLAucLRNoBandMin--\MLAucLRNoBandMax{} (\MLAccLRNoBandDayMin/\MLAccLRNoBandDayMax) & threshold shifts\\
+Power, band / full $R^2$ & $\PwBandRsq$ / \PwTamGbRsq & power-independent\\
+Power, low harm.\ $R^2$ & $\PwLowRsq$ & not predictive\\
+3 vs.\ 4 inverters & \PwCount{} ($\ge$\PwCountThr) & below \PwCountThr\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}\noindent\parbox{\columnwidth}{\footnotesize Application entries report balanced accuracy unless stated.}
+\end{table}

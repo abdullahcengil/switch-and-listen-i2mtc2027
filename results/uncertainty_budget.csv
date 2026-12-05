@@ -1,0 +1,36 @@
+quantity,row,type,half_width,u,added,note
+Zmag_a,statistical,A,,0.020571,True,"hour bootstrap, whole chain"
+Ymag_a,statistical,A,,3.4378,True,"hour bootstrap, whole chain"
+r975,statistical,A,,0.011472,True,"hour bootstrap, whole chain"
+rband,statistical,A,,0.010515,True,"hour bootstrap, whole chain"
+Zang_a,statistical,A,,1.6663,True,"hour bootstrap, whole chain"
+Zmag_a,quantization,B,,0.00032155,False,inside row 1
+Ymag_a,quantization,B,,5.0891e-05,False,inside row 1
+r975,quantization,B,,0.0009539,False,inside row 1
+rband,quantization,B,,0.00086736,False,inside row 1
+Zmag_a,sensor gain,B,,0,False,c = -0.990 per unit gain; accuracy not published
+Ymag_a,sensor gain,B,,0,False,c = +1.000 per unit gain; accuracy not published
+r975,sensor gain,B,,7.6943e-07,True,|dr| per 1 % gain
+rband,sensor gain,B,,6.7992e-07,True,|dr| per 1 % gain
+Zmag_a,channel phase,B,0.0,0,True,per 1 deg: +0; bound 3.21 deg; 10 us delay: -2.22e-16
+Ymag_a,channel phase,B,0.25634342893746814,0.148,True,per 1 deg: +0.07986; bound 3.21 deg; 10 us delay: +0.2722
+r975,channel phase,B,0.0004157503598943893,0.00024003,True,per 1 deg: +0.0001295; bound 3.21 deg; 10 us delay: -0.001678
+rband,channel phase,B,0.0005670601505674699,0.00032739,True,per 1 deg: -0.0001767; bound 3.21 deg; 10 us delay: -0.0001841
+Zang_a,channel phase,B,3.2099999999999937,1.8533,True,enters the angle directly
+Zmag_a,window,B,0.0009000141360584468,0.00051962,True,"Hann vs rectangular, whole chain"
+Ymag_a,window,B,0.6541957073828826,0.3777,True,"Hann vs rectangular, whole chain"
+r975,window,B,0.0052404196468691655,0.0030256,True,"Hann vs rectangular, whole chain"
+rband,window,B,0.004797219173320988,0.0027697,True,"Hann vs rectangular, whole chain"
+Zmag_a,method (ON vs OFF steps),B,0.034801417372152255,0.020093,True,"ON 1.285, OFF 1.355"
+r975,method (ON vs OFF steps),B,0.0012454285042152735,0.00071905,True,"ON 0.6223, OFF 0.6198"
+rband,method (ON vs OFF steps),B,0.009302837662972185,0.005371,True,"ON 0.8034, OFF 0.7848"
+r975,model: interpolation,B,0.0018830941650884725,0.0010872,True,spline 0.6187
+r975,model: admittance,B,0.04657461927620676,0.02689,True,raw OLS 0.6672
+rband,model: interpolation,B,0.00046615459158760864,0.00026913,True,spline 0.7835
+rband,model: admittance,B,0.09777073355415788,0.056448,True,raw OLS 0.8808
+Ymag_a,model: admittance,B,15.006586416595368,8.6641,True,raw OLS 114.9 mS
+Zmag_a,combined,,,0.02876,False,U (k=2) = 0.05752
+Ymag_a,combined,,,9.33,False,U (k=2) = 18.66
+r975,combined,,,0.029421,False,U (k=2) = 0.05884
+rband,combined,,,0.057738,False,U (k=2) = 0.1155
+Zang_a,combined,,,2.4922,False,U (k=2) = 4.984

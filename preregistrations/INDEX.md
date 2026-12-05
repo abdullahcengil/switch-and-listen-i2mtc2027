@@ -1,0 +1,25 @@
+# Pre-Registration Summary
+
+All verification tests, uncertainty evaluation rules, model comparisons, and the independent injection-reference comparison reported in *Switch & Listen: Measuring Grid Impedance and Inverter Admittance Separately from Field Recordings of a Photovoltaic Plant* (IEEE I2MTC 2027) were written down before computing the corresponding results.
+
+This public repository is published as a single clean commit. The table below summarizes each pre-registered specification, its initial commit timestamp in the author's local archive, and its reported outcome. The original Turkish working notes and dated local git commit history providing timestamps for every rule below are archived by the author and available upon request.
+
+| Topic / Rule Set | Local First Commit (Timestamp) | Pre-Registered Scope, Decision Criteria & Reported Outcome |
+|---|---|---|
+| **Methodological baseline** | `0e37e47` (2026-09-29 23:33 +0200) | Switching-step grouping, IEC 61000-4-7 200 ms phasors, non-triplen harmonic selection, and ratio prediction rules. |
+| **Power-ramp & ON/OFF step check** | `0e37e47` (2026-09-29 23:33 +0200) | Separate ON-only vs. OFF-only $Z$ estimates and post-relay power-ramp $Z$ check (`1.09 Ω∠38°`, **partial**; ON/OFF $|Z|$ diff. `32 %` band median, `14 %` at 950 Hz; Table III). |
+| **Cloud-transient feasibility** | `0e37e47` (2026-09-29 23:33 +0200) | Test whether natural cloud-driven power ramps can replace switching steps (negative result: passing clouds insufficient). |
+| **Start-up pre-control capacitor window** | `0e37e47` (2026-09-29 23:33 +0200) | Regress $I_3$ on $V$ over the pre-control window (~125 ms after relay closure) to separate passive filter capacitors (`9.8 µF`, `≤3.2°` phase deviation) from active control (pre-control reduction share `-0.16` → verdict: **control**; Section IV-B, Table III). |
+| **Gaussian-process (GP) main model** | `0e37e47` (2026-09-29 23:33 +0200) | Physics-structured GP specified as main estimator (`GP/GP` $R^2=-1.47$, misses 975 Hz notch); deviation to direct chain (`R^2=0.18`) explicitly disclosed and all GP variants reported in Table II. |
+| **Voltage-only plant-state classifier** | `0e37e47` (2026-09-29 23:33 +0200) | Cross-day train/test logistic regression (LR) and gradient boosting (GB) on 10 s interharmonic levels (`725–1225 Hz`): OFF vs. feeding balanced acc. `0.995` (band level `0.77`, THD `0.63`), band ablation confirms signal resides in band (Section IV-E, Table III). |
+| **Output-power & 3-vs-4 inverter tests** | `0e37e47` (2026-09-29 23:33 +0200) | Cross-day output-power regression (band $R^2=-0.09$, full $0.41$, low-order harmonics $-0.87$: not predictive) and 3-vs-4 inverter count classifier (`0.74 < 0.80` pre-set threshold; Section IV-E, Table III). |
+| **GUM uncertainty budget & $E_n$ rule** | `8a6cd67` (2026-09-30 16:57 +0200) | Type A (2000 hour-bootstrap resamples) + Type B rectangular components (`u = a/√3`), expanded $U = 2u_c$, ISO 13528 agreement rule $E_n \le 1$ (notch `0.67`, band `0.02`, **agree (model-led)**; Table I & Table III). |
+| **Isolated inverter-3 $N=4$ check** | `40a10a8` (2026-10-02 14:21 +0200) | Estimate effective inverter count $N$ from the 7 isolated inverter-3 starts (`N = 4.1`, 95 % CI `3.3–5.1`, **consistent**, not decisive; Section III-C, Table III). |
+| **Source-voltage fundamental phase frame** | `9b1083b` (2026-10-07 21:47 +0200) | Refer switching-step harmonic phasors to the 50 Hz source voltage behind the grid impedance (validated on synthetic steps; removes `55 %` of the ON/OFF $|Z|$ gap; Section III-A, IV-C). |
+| **Injection reference comparison (P1, P2, S1, S2)** | `169312c` (2026-10-12 16:45 +0200) | Comparison rules against KIT's ONIS 7.11 injection measurement (`10.5281/zenodo.23761404`), fixed before inspecting injection data: P1 $|Z|$ at 950 Hz (`E_n = 8.5`, **inconsistent**), P2 resonance peak/0° crossing (`1000 / 940 Hz` vs. `1080 Hz`, **peak ok; shifted**), S1 injection $Z$ + our $Y$ ratio prediction (`R^2 = 0.67`, corr. `0.85`, **holds**). |
+| **Injection reference 2–5 kHz addendum (P3)** | `e28c423` (2026-10-14 22:59 +0200) | Out-of-band 2–5 kHz $|Z|$ comparison across 19 harmonics (`ratio 0.61`, **inconsistent**; Table III). |
+| **High-band (>3.4 kHz) amplification gate** | `d290177` (2026-10-14 22:36 +0200) | Pre-registered feasibility gate G0 for high-frequency amplification study (gate failed; not pursued). |
+| **Injection windowing & S3 addendum** | `db2da23`, `ef21109` (2026-10-29) | Fixed plant-off injection windows for P1–P3/S1/S2 and added S3 (injection plant-on/plant-off impedance ratio vs. prediction: `corr. 0.796`, just below pre-set `0.8` threshold; Table III). |
+
+### Post Hoc Checks
+All analyses added after inspecting results (even-harmonic moment bias correction, instrumental-variable admittance checks, constant `7.3 Ω` resistor check, spline interpolation notch check, and multi-phase injection comparisons) are explicitly marked **post hoc** in the manuscript and implemented in `src/posthoc_checks.py`, `src/paper_numbers.py`, and `src/kit_reference.py`.

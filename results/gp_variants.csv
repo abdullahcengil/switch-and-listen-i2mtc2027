@@ -1,0 +1,6 @@
+variant,r2_log,corr,median_abs_err,notch_min_hz,pred_975
+GP Z / GP Y (main candidate),-1.4716,0.8030,0.1142,1025,0.7750
+linear Z / RLC Y (paper chain),0.1899,0.9395,0.0610,975,0.6207
+GP Z / RLC Y,0.5665,0.8905,0.0449,1025,0.6532
+linear Z / GP Y,-1.4762,0.8946,0.1251,975,0.7496
+GP Z / GP Y from harmonics only (sensitivity),0.0412,0.9010,0.0653,1025,0.7261

@@ -1,0 +1,14 @@
+quantity,value
+n_resamples,500.0000
+n_ih_points,11.0000
+n_inside,3.0000
+n_overlap_with_kit_interval,4.0000
+corr_lo,0.9000
+corr_hi,0.9465
+err_lo,0.0407
+err_hi,0.0775
+notch_share_at_measured,0.9420
+measured_notch_hz,975.0000
+band_width_median,0.0440
+band_width_max,0.0802
+kit_width_median,0.0363

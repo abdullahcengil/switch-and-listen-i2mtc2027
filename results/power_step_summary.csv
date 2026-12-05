@@ -1,0 +1,2 @@
+n_events,n_usable,n_total,n_band_usable_a,median_rel_diff,z950a_power_ohm,z950a_power_deg,z950a_sd_rel,z950a_ratio,z950a_angle_diff_deg,resonance_sign_a,cond_a,cond_b,verdict,pred_corr,pred_med_err,pred_r2,pred_notch_hz,kit_notch_hz
+48,36,51,5,0.389,1.089,38.24,0.05166,0.8191,11.89,False,False,True,partial,0.7399,0.02645,-4.63,975,975

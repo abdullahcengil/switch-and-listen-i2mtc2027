@@ -1,0 +1,14 @@
+quantity,n,value
+Z950_rel_sd,5,0.0806
+Z950_rel_sd,10,0.0566
+Z950_rel_sd,20,0.0397
+Z950_rel_sd,40,0.0283
+Z950_rel_sd,80,0.0198
+Z950_rel_sd,128,0.0154
+Z950_rel_sd_single_step,1,0.1783
+steps_for_10pct,4,0.1000
+steps_for_5pct,13,0.0500
+Y950_rel_sd_one_hour,1,0.1658
+Y950_rel_sd_all_hours,16,0.0415
+ratio975_pred_N_times,1,0.6206
+ratio975_pred_N_times,2,0.4381

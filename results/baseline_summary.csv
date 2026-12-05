@@ -1,0 +1,4 @@
+model,r2_fit_ih,r2_heldout_h,r2_band_ih,corr_band_ih,med_err_band_ih,Y_shape,Z_shape,Y_cross_hz,Z_cross_hz,Y_swing_deg,Z_swing_deg,notch_hz,resonance_in,resonance_hz,params
+"measured (Z from steps, Y from fluctuations), no fit",0.5003,0.2769,0.1819,0.9323,0.0598,0.8712,6.9727,1172.1399,1082.4303,19.9022,181.4676,975,grid,1082.4303,
+"A: grid R+jwL, inverter series R-L-C (filter trap)",0.9712,0.5445,0.9724,0.9883,0.0088,12.6564,1.0034,957.0607,,128.4790,2.8026,975,inverter,957.0607,3317 0.04732 6415 3.779 7.319e-09
+"B: grid (R+jwL)||C, inverter conductance G",0.8798,0.5449,0.9164,0.9728,0.0146,1.0000,10.5459,,973.1570,0.0000,125.1118,975,grid,973.1570,9.624e+05 632 3.985e-11 3.237e-08

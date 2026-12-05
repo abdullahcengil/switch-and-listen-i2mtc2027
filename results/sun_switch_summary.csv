@@ -1,0 +1,2 @@
+m,n_usable,n_total,n_band_usable_a,median_rel_diff,z950a_ratio,z950a_angle_diff_deg,z950a_usable,z950a_sun_ohm,z950a_sun_deg,resonance_sign_a,cond_a,cond_b,verdict
+1.486,1,51,0,0.2133,0.571,65.19,False,0.7588,91.53,True,True,False,fails
