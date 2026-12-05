@@ -45,10 +45,10 @@ the inverters. During start-up, inverter~3 behaves as a capacitor with no dampin
 regulation starts, bounding channel phase error. Constant sensor gain cancels between $Z$ and $Y$.
 With no fit to the on/off voltage ratio, the prediction tracks its shape in phase~a (correlation
 \PredCorr, $R^2=\PredRsq$) and minimum within model uncertainty (a post hoc bias correction to $Z$
-shifts it). In a pre-registered comparison with later injection data, their $Z$ with our $Y$
-predicts the ratio ($R^2=\KitSOneRsq$, correlation \KitSOneCorr), whereas $Z$ disagrees in phase~a
-(\SI{\KitZoffA}{\ohm} vs.\ $\SI{\ZnineFiftyA}{\ohm}\pm\SI{\ZUrelPct}{\percent}$ at \SI{950}{Hz},
-excluding sensor gain).
+shifts it). In a pre-registered comparison with later injection data, our $Z$ disagrees with the injection $Z$
+in phase~a ($\SI{\ZnineFiftyA}{\ohm}\pm\SI{\ZUrelPct}{\percent}$ vs.\ \SI{\KitZoffA}{\ohm} at
+\SI{950}{Hz}, excluding sensor gain), yet their $Z$ with our $Y$ predicts the ratio
+($R^2=\KitSOneRsq$, correlation \KitSOneCorr).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -232,9 +232,9 @@ Between harmonics, a constant gain still cancels exactly and a phase error nearl
 reaches a peak while its phase angle crosses \SI{0}{\degree} near \SI{\ZzeroCrossHz}{Hz}. This is a
 parallel resonance formed by the grid inductance and distributed load and cable capacitances
 \cite{cuk2012}. At \SI{950}{Hz}, $Z=\SI{\ZnineFiftyA}{\ohm}\angle\SI{\ZangNineFifty}{\degree}$ in
-phase~a. Across the three phases, $|Z|$ differs by up to \SI{\ZPhaseSpreadPct}{\percent}, which is
-more than transducer channel gains (\SI{\PasCSpreadPct}{\percent} in Section~\ref{sec:switching})
-can explain (post hoc; cause open). Above the resonance our phase angle is uncertain, as the
+phase~a. Across the three phases, $|Z|$ differs by up to \SI{\ZPhaseSpreadPct}{\percent}, more than the
+\SI{\PasCSpreadPct}{\percent} phase spread of the pre-control capacitance
+(Section~\ref{sec:switching}) allows for channel gains (post hoc; cause open). Above the resonance our phase angle is uncertain, as the
 injection measurement in Section~\ref{sec:prediction} gives a different angle at \SI{1150}{Hz}.
 
 \emph{Inverter.} Across 700--\SI{1250}{Hz}, the inverter admittance is flat: the branch model
@@ -259,16 +259,16 @@ inverter-3 admittance~(c). Phase~a is foregrounded; phases~b and~c are muted for
 \subsection{Relay closure: control, not capacitors}\label{sec:switching}
 Averaged across the \NumWhole{} whole-plant ON events, the \SI{950}{Hz} voltage drops immediately
 when the relays close, before any active power flows, and falls further once current begins feeding
-into the grid (Fig.~\ref{fig:relay}). The initial drop appears in every event and every phase,
-accounting for \ShareMin--\SI{\ShareMax}{\percent} of the total reduction at zero power. Both drops
+into the grid (Fig.~\ref{fig:relay}). The initial zero-power drop appears in every event and every phase, accounting for
+\ShareMin--\SI{\ShareMax}{\percent} of the total reduction. Both drops
 remain fairly steady from hour to hour despite wide variation in feeding current (\CurrentHourMin{}
 to \SI{\CurrentHourMax}{A}), in line with \cite{forstner2026}.
 
 Inspection of the raw currents reveals an even earlier transition: about \SI{\CtrlOnsetMs}{ms}
 after relay closure, the \SI{50}{Hz} current of inverter~3 drops sharply in every event as current
-control begins. Prior to this instant, only the filter capacitors are in circuit. Regressing
-current on voltage over this window gives \SI{\PasCuF}{\micro F} per phase, with angles near
-\SI{90}{\degree} at all harmonics tested and no measurable conductance (rules fixed in advance).
+control begins. Prior to this instant, only the filter capacitors are in circuit. Regressing current on voltage over this window gives \SI{\PasCuF}{\micro F} per phase (within
+\SI{\PasCSpreadPct}{\percent} across phases), with angles near \SI{90}{\degree} at all harmonics
+tested and no measurable conductance (rules fixed in advance).
 
 \begin{figure}[t]
 \centering
@@ -278,7 +278,7 @@ interquartile range) and inverter-3 output (bottom) across the \NumWhole{} whole
 \label{fig:relay}
 \end{figure}
 
-\emph{Phase check.} As expected for an ideal capacitor (exact angle \SI{90}{\degree}), the measured
+\emph{Phase check.} Relative to an ideal capacitor (exact angle \SI{90}{\degree}), the measured
 angle at \SI{950}{Hz} deviates by at most \SI{\PhaseBoundDeg}{\degree}. We take this, as an
 assumption rather than a calibration, as an upper bound on the relative phase error between the
 voltage and current channels. \emph{Damping.} Acting alone, this capacitance would slightly amplify
@@ -327,8 +327,8 @@ medians across the band (Table~\ref{tab:tests}). Because the measured value lies
 predictions from the two admittance choices, and their difference enters the uncertainty budget,
 this agreement reflects the admittance-model allowance; excluding that term gives
 $E_n=\EnNotchNoModel$ (post hoc). Across the band, the predicted dip is too shallow on the flanks
-and too deep near the minimum, and the sharp spike at \SI{\WorstOneHz}{Hz} reflects the uncertain
-$Z$ angle there (Fig.~\ref{fig:zy}(b)).
+and too deep near the minimum, and the sharp spike at \SI{\WorstOneHz}{Hz} reflects our uncertain $Z$ there
+(Fig.~\ref{fig:zy}(a)--(b)).
 
 \begin{figure}[b]
 \centering
@@ -354,19 +354,18 @@ the predicted notch to \SI{\CorrNotchHz}{Hz}: its location is sensitive to the w
 \emph{Injection reference.} On \KitDate{}, the dataset's authors independently measured the grid
 impedance at the same point by injecting a test current (ONIS~7.11, line to neutral), with the
 plant off and on \cite{kitref}. Comparison rules were fixed in advance before inspecting their
-data. Both impedance curves peak near \SI{1}{kHz} (injection peak at \SI{\KitPeakHz}{Hz}). Using
-their impedance with our admittance predicts the measured ratio as required by the pre-set rule,
-with a higher $R^2$ (\KitSOneRsq) but a lower correlation (\KitSOneCorr) than our $Z$ and the same
-minimum. Their plant-on to plant-off impedance ratio, a direct counterpart of (\ref{eq:ratio}),
-tracks our prediction with a correlation just below the pre-set threshold. For plant-off $Z$ at
-\SI{950}{Hz} in phase~a, however, the injection value is
+data. For plant-off $Z$ at \SI{950}{Hz} in phase~a, the injection value is
 \SI{\KitZoffA}{\ohm}$\angle$\SI{\KitAngOffA}{\degree} against our
 \SI{\ZnineFiftyA}{\ohm}$\angle$\SI{\ZangNineFifty}{\degree}, so by the pre-set rule the two
-disagree; their angle also crosses zero earlier than ours, and a pre-registered 2--\SI{5}{kHz}
-comparison outside our band likewise disagrees. Post hoc across all three phases, the injection
-impedances agree with one another, our phases~b and~c lie within \SI{\KitBCDevPct}{\percent} of
-theirs in magnitude, and our angle is larger in every phase. Table~\ref{tab:tests} gives the
-numbers.
+disagree. Both impedance curves peak near \SI{1}{kHz} (injection peak at \SI{\KitPeakHz}{Hz}), but
+their angle crosses zero earlier than ours, and a pre-registered 2--\SI{5}{kHz} comparison outside
+our band likewise disagrees. Yet using their impedance with our admittance predicts the measured
+ratio as required by the pre-set rule, with a higher $R^2$ (\KitSOneRsq) but a lower correlation
+(\KitSOneCorr) than our $Z$ and the same minimum; their plant-on to plant-off impedance ratio, a
+direct counterpart of (\ref{eq:ratio}), tracks our prediction with a correlation just below the
+pre-set threshold. Post hoc across all three phases, the injection impedances agree with one
+another, our phases~b and~c lie within \SI{\KitBCDevPct}{\percent} of theirs in magnitude, and our
+angle is larger in every phase. Table~\ref{tab:tests} gives the numbers.
 
 \subsection{Application: voltage-only detection of plant operation}\label{sec:ml}
 Following rules fixed in advance, a logistic regression (LR) using the interharmonic levels in the
@@ -394,8 +393,8 @@ would disappear under a purely sinusoidal current reference, as laboratory tests
 of the four inverters. The on/off voltage ratio tests only the product $ZNY$, not $Z$ and $Y$
 individually. Their separate values depend on the undocumented sensor gain, on $N=4$, on step type
 (ON and OFF steps still differ; cause open), and on background fluctuations at the even harmonics.
-Why the injection measurement disagrees with our $Z$ remains open. Its line-to-neutral loop returns
-through the neutral conductor, which balanced three-wire inverter currents do not use. The grid saw
+Why the injection measurement disagrees with our $Z$ remains open. Its line-to-neutral loop returns through the neutral conductor, which the inverters' currents (no
+zero sequence) do not use. The grid saw
 no major change between the two measurement dates, although office loads vary from day to day
 (E.~Förstner, pers.\ comm.). At the same time, the higher $R^2$ obtained with the injection
 impedance for the ratio suggests that part of the difference is an error in our $Z$. The ratio
